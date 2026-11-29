@@ -181,7 +181,6 @@ export function page({ css, js, i18n }) {
         <div class="form-card" data-reveal="80">
           <h2 class="form-card__title" id="rappel-title">Commencez votre parcours</h2>
           <p class="form-card__lead">Votre première prise de contact est gratuite : réservez votre essai, l’équipe vous recontacte pour l’organiser.</p>
-          <p class="langs-line" data-langs-wrap>Langue(s) choisie(s) : <strong data-langs-mirror>à préciser</strong></p>
           <button class="pill-cta pill-cta--block" type="button" data-open="trial"><span>Réserver maintenant</span><span class="pill-cta__go" aria-hidden="true">${icon('arrow-right')}</span></button>
           <a class="cta-wa" href="${waLink(WA_DEFAULT)}" target="_blank" rel="noopener">${icon('whatsapp')}<span>Ou écrire sur WhatsApp</span></a>
         </div>

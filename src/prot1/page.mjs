@@ -192,7 +192,7 @@ export function page({ css, js }) {
       <div data-reveal="60">${faqAccordion('faq')}</div>
     </div>
   </section>
-
+  
   <section class="sec sec--cta" id="essai" aria-labelledby="cta-title">
     <div class="wrap">
       <div class="cta" data-reveal>
