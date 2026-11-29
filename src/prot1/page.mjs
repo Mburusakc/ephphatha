@@ -81,7 +81,7 @@ export function page({ css, js }) {
 
 <header class="hdr" data-header>
   <div class="wrap hdr__in">
-    <a class="brand" href="#top" aria-label="EPHPHATHA, haut de page"><img class="brand__logo" src="assets/img/logo-header.png" width="139" height="176" alt=""></a>
+    <a class="brand" href="#top" aria-label="EPHPHATHA, haut de page"><img class="brand__logo" src="assets/img/logo-header.png" width="480" height="178" alt=""></a>
     <nav class="nav" aria-label="Navigation principale">${NAV.map(([id, label]) => `<a href="#${id}" data-spy>${label}</a>`).join('')}</nav>
     <button class="btn btn--gold btn--sm hdr__cta" type="button" data-open="trial" aria-haspopup="dialog">Essai gratuit</button>
     <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
@@ -91,7 +91,7 @@ export function page({ css, js }) {
 <div class="menu" id="menu" data-layer role="dialog" aria-modal="true" aria-label="Menu">
   <div class="wrap menu__in">
     <div class="menu__top">
-      <span class="brand"><img class="brand__logo" src="assets/img/logo-header.png" width="139" height="176" alt=""></span>
+      <span class="brand"><img class="brand__logo" src="assets/img/logo-header.png" width="480" height="178" alt=""></span>
       <button class="menu-btn menu-btn--close" type="button" data-menu-toggle aria-expanded="false" aria-label="Fermer le menu">${icon('close')}</button>
     </div>
     <nav class="menu__nav" aria-label="Menu">${NAV.map(([id, label], i) => `<a href="#${id}"><span>0${i + 1}</span>${label}</a>`).join('')}</nav>

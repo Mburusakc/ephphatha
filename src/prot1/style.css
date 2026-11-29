@@ -47,7 +47,7 @@ body { background: var(--bg); color: var(--ivory); font: 300 17px/1.55 var(--fon
 .hdr.is-stuck { background: rgba(14, 17, 22, .82); border-color: var(--line); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); }
 .hdr__in { display: flex; align-items: center; gap: 14px; height: var(--header-h); }
 .brand { display: inline-flex; align-items: center; text-decoration: none; }
-.brand__logo { display: block; width: 40px; height: auto; }
+.brand__logo { display: block; height: 46px; width: auto; }
 .nav { display: none; }
 .hdr__cta { display: none; }
 .menu-btn { display: grid; place-content: center; gap: 5px; width: 44px; height: 44px; margin-left: auto; border: 1px solid #252a33; border-radius: 14px; background: var(--surface); transition: border-color .2s, background-color .2s; }
