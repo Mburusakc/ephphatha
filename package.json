@@ -1,0 +1,12 @@
+{
+  "name": "ephphatha-prototypes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "og": "node scripts/og.mjs",
+    "qa": "node tests/qa.mjs",
+    "contrast": "node tests/contrast.mjs",
+    "publish:preview": "node scripts/publish.mjs"
+  }
+}
