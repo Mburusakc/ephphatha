@@ -81,7 +81,7 @@ export function page({ css, js }) {
 
 <header class="hdr" data-header>
   <div class="wrap hdr__in">
-    <a class="brand" href="#top" aria-label="EPHPHATHA, haut de page"><span class="brand__mark" aria-hidden="true">E</span><span class="brand__name">EPHPHATHA</span></a>
+    <a class="brand" href="#top" aria-label="EPHPHATHA, haut de page"><img class="brand__logo" src="assets/img/logo-header.png" width="139" height="176" alt=""></a>
     <nav class="nav" aria-label="Navigation principale">${NAV.map(([id, label]) => `<a href="#${id}" data-spy>${label}</a>`).join('')}</nav>
     <button class="btn btn--gold btn--sm hdr__cta" type="button" data-open="trial" aria-haspopup="dialog">Essai gratuit</button>
     <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
@@ -91,7 +91,7 @@ export function page({ css, js }) {
 <div class="menu" id="menu" data-layer role="dialog" aria-modal="true" aria-label="Menu">
   <div class="wrap menu__in">
     <div class="menu__top">
-      <span class="brand"><span class="brand__mark" aria-hidden="true">E</span><span class="brand__name">EPHPHATHA</span></span>
+      <span class="brand"><img class="brand__logo" src="assets/img/logo-header.png" width="139" height="176" alt=""></span>
       <button class="menu-btn menu-btn--close" type="button" data-menu-toggle aria-expanded="false" aria-label="Fermer le menu">${icon('close')}</button>
     </div>
     <nav class="menu__nav" aria-label="Menu">${NAV.map(([id, label], i) => `<a href="#${id}"><span>0${i + 1}</span>${label}</a>`).join('')}</nav>
@@ -213,8 +213,7 @@ export function page({ css, js }) {
 <footer class="ftr">
   <div class="wrap ftr__in">
     <div class="ftr__brand">
-      <img class="ftr__emblem" src="assets/img/emblem-96.png" width="114" height="96" alt="" loading="lazy">
-      <p class="ftr__name">EPHPHATHA</p>
+      <img class="ftr__logo" src="assets/img/logo-footer-white.png" width="560" height="209" alt="EPHPHATHA" loading="lazy">
       <p class="ftr__tag">${esc(FOOTER.tagline)}</p>
     </div>
     <ul class="ftr__contact">

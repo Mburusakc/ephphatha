@@ -63,7 +63,7 @@ export function page({ css, js, i18n }) {
 
 <header class="hdr" data-header>
   <div class="wrap hdr__in">
-    <a class="brand" href="#top" aria-label="ephphatha, haut de page"><span class="brand__word">ephphatha<i>.</i></span></a>
+    <a class="brand" href="#top" aria-label="ephphatha, haut de page"><img class="brand__logo" src="assets/img/logo-header.png" width="139" height="176" alt=""></a>
     <nav class="nav" aria-label="Navigation principale">${NAV.map(([id, label]) => `<a href="#${id}" data-spy>${label}</a>`).join('')}</nav>
     <a class="pill-cta pill-cta--sm hdr__cta" href="#rappel" data-scroll-focus="#rappel"><span>Essai gratuit</span><span class="pill-cta__go" aria-hidden="true">${icon('arrow-right')}</span></a>
     <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
@@ -73,7 +73,7 @@ export function page({ css, js, i18n }) {
 <div class="menu" id="menu" data-layer role="dialog" aria-modal="true" aria-label="Menu">
   <div class="wrap menu__in">
     <div class="menu__top">
-      <span class="brand brand--light"><span class="brand__word">ephphatha<i>.</i></span></span>
+      <span class="brand brand--light"><img class="brand__logo" src="assets/img/logo-header.png" width="139" height="176" alt=""></span>
       <button class="menu-btn menu-btn--close" type="button" data-menu-toggle data-autofocus aria-expanded="false" aria-label="Fermer le menu">${icon('close')}</button>
     </div>
     <nav class="menu__nav" aria-label="Menu">${[...NAV, ['rappel', 'Contact']].map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}</nav>
@@ -179,8 +179,8 @@ export function page({ css, js, i18n }) {
 
       <div class="duo__form" id="rappel">
         <div class="form-card" data-reveal="80">
-          <h2 class="form-card__title" id="rappel-title">Commencez votre parcours</h2>
-          <p class="form-card__lead">Votre première prise de contact est gratuite : réservez votre essai, l’équipe vous recontacte pour l’organiser.</p>
+          <h2 class="form-card__title" id="rappel-title">Votre première séance est offerte.</h2>
+          <p class="form-card__lead">Parlez-nous de votre objectif, on s’occupe du reste.</p>
           <button class="pill-cta pill-cta--block" type="button" data-open="trial"><span>Réserver maintenant</span><span class="pill-cta__go" aria-hidden="true">${icon('arrow-right')}</span></button>
           <a class="cta-wa" href="${waLink(WA_DEFAULT)}" target="_blank" rel="noopener">${icon('whatsapp')}<span>Ou écrire sur WhatsApp</span></a>
         </div>
@@ -202,7 +202,7 @@ export function page({ css, js, i18n }) {
 <footer class="ftr">
   <div class="wrap ftr__in">
     <div class="ftr__brand">
-      <p class="ftr__word">ephphatha<i>.</i></p>
+      <img class="ftr__logo" src="assets/img/logo-footer-white.png" width="560" height="209" alt="EPHPHATHA" loading="lazy">
       <p class="ftr__tag">${esc(FOOTER.tagline)}</p>
       <p class="ftr__motto">${esc(FOOTER.motto)}</p>
     </div>

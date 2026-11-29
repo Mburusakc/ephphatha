@@ -59,11 +59,8 @@ body { background: var(--bg); color: var(--ink-2); font: 400 16px/1.55 var(--fon
 .hdr { position: sticky; top: 0; z-index: 60; transition: background-color .3s, box-shadow .3s; }
 .hdr.is-stuck { background: rgba(244, 235, 220, .9); box-shadow: 0 1px 0 rgba(30, 61, 43, .1); -webkit-backdrop-filter: saturate(1.3) blur(12px); backdrop-filter: saturate(1.3) blur(12px); }
 .hdr__in { display: flex; align-items: center; gap: 14px; height: var(--header-h); }
-.brand { display: inline-flex; text-decoration: none; }
-.brand__word { color: var(--forest); font: 800 25px/1 var(--font-body); letter-spacing: -.045em; }
-.brand__word i { color: var(--terra); font-style: normal; }
-.brand--light .brand__word { color: var(--bg); }
-.brand--light .brand__word i { color: var(--amber); }
+.brand { display: inline-flex; align-items: center; text-decoration: none; }
+.brand__logo { display: block; width: 38px; height: auto; }
 .nav { display: none; }
 .hdr__cta { display: none; }
 .menu-btn { flex: none; display: grid; place-content: center; gap: 5px; width: 44px; height: 44px; margin-left: auto; border-radius: 50%; background: var(--forest); color: var(--bg); transition: background-color .2s, transform .2s var(--ease); }
@@ -325,8 +322,7 @@ html:not(.js) .svc-more { display: none; }
 /* ------------------------------------------------------------------ footer */
 .ftr { margin-top: 24px; padding: 44px 0 40px; background: var(--forest); color: #d4ded3; }
 .ftr__in { display: grid; gap: 32px; }
-.ftr__word { color: var(--bg); font: 800 30px/1 var(--font-body); letter-spacing: -.045em; }
-.ftr__word i { color: var(--amber); font-style: normal; }
+.ftr__logo { display: block; width: 240px; max-width: 100%; height: auto; }
 .ftr__tag { max-width: 22em; margin-top: 14px; font-size: 17px; }
 .ftr__motto { margin-top: 10px; color: var(--amber); font: 700 17px/1.2 var(--font-body); }
 .ftr__contact { display: grid; gap: 6px; }
