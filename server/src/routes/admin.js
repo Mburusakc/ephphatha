@@ -44,6 +44,12 @@ adminRouter.get('/me', requireAdmin, (req, res) => {
 });
 
 adminRouter.post('/logout', (_req, res) => {
-  res.clearCookie(COOKIE, { path: '/' });
+  // Attributs identiques à ceux du login : sinon certains navigateurs refusent la suppression
+  res.clearCookie(COOKIE, {
+    httpOnly: true,
+    sameSite: 'strict',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
+  });
   res.json({ ok: true });
 });
