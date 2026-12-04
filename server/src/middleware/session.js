@@ -46,11 +46,12 @@ export function getCookie(req, name) {
   return '';
 }
 
-/* Routes admin : soit la clé API (x-api-key, pour les intégrations), soit le cookie de session
+/* Routes admin : soit un Bearer token / x-api-key (intégrations), soit le cookie de session
    du dashboard. Le POST /api/requests reste public et n'utilise pas ce middleware. */
 export function requireAdmin(req, res, next) {
-  const key = req.get('x-api-key') || '';
   const expected = Buffer.from(config.apiKey);
+  const bearer = /^Bearer\s+(.+)$/i.exec(req.get('authorization') || '');
+  const key = (bearer ? bearer[1].trim() : '') || req.get('x-api-key') || '';
   const given = Buffer.from(key);
   if (given.length === expected.length && crypto.timingSafeEqual(given, expected)) return next();
   if (verifySession(getCookie(req, COOKIE))) return next();
