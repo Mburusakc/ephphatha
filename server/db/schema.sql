@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS admin_users (
   id            INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   username      VARCHAR(60)  NOT NULL,
   password_hash VARCHAR(255) NOT NULL,          -- format "sel:hash" (scrypt)
+  token_version INT UNSIGNED NOT NULL DEFAULT 0, -- incrémenté au logout : invalide les sessions existantes
   created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY uq_username (username)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

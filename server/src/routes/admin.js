@@ -23,10 +23,10 @@ adminRouter.post('/login', loginLimiter, async (req, res, next) => {
     const fail = () => res.status(401).json({ error: 'invalid_credentials' });
     if (!username || !password) return fail();
 
-    const [rows] = await pool.query('SELECT password_hash FROM admin_users WHERE username = ?', [username]);
+    const [rows] = await pool.query('SELECT password_hash, token_version FROM admin_users WHERE username = ?', [username]);
     if (!rows.length || !verifyPassword(password, rows[0].password_hash)) return fail();
 
-    res.cookie(COOKIE, signSession(username), {
+    res.cookie(COOKIE, signSession(username, rows[0].token_version), {
       httpOnly: true,
       sameSite: 'strict',
       secure: process.env.NODE_ENV === 'production',
@@ -43,13 +43,21 @@ adminRouter.get('/me', requireAdmin, (req, res) => {
   res.json({ username: username || null, via: username ? 'session' : 'api-key' });
 });
 
-adminRouter.post('/logout', (_req, res) => {
-  // Attributs identiques à ceux du login : sinon certains navigateurs refusent la suppression
-  res.clearCookie(COOKIE, {
-    httpOnly: true,
-    sameSite: 'strict',
-    secure: process.env.NODE_ENV === 'production',
-    path: '/',
-  });
-  res.json({ ok: true });
+adminRouter.post('/logout', async (req, res, next) => {
+  try {
+    // Incrémente token_version : invalide toutes les sessions de l'utilisateur côté serveur,
+    // même si le navigateur garde le cookie.
+    const username = sessionUser(req);
+    if (username) {
+      await pool.query('UPDATE admin_users SET token_version = token_version + 1 WHERE username = ?', [username]);
+    }
+    // Attributs identiques à ceux du login : sinon certains navigateurs refusent la suppression
+    res.clearCookie(COOKIE, {
+      httpOnly: true,
+      sameSite: 'strict',
+      secure: process.env.NODE_ENV === 'production',
+      path: '/',
+    });
+    res.json({ ok: true });
+  } catch (e) { next(e); }
 });
