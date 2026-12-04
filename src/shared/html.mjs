@@ -149,7 +149,9 @@ export function trialSheet() {
             <button class="btn btn--ghost" type="button" data-prev data-for="trial">${icon('arrow-right', 'ico--flip')}<span>Retour</span></button>
             <button class="btn btn--primary" type="submit" data-submit><span data-label data-mode-text data-trial="Envoyer ma demande" data-notify="Me prévenir" data-quote="Demander une proposition">Envoyer ma demande</span>${icon('arrow-right')}</button>
           </div>
-          <p class="form__note">Prototype : la demande est simulée, rien n’est envoyé.</p>
+          <p class="field__err" data-submit-err hidden></p>
+          <p class="form__note">En envoyant ce formulaire, vous acceptez d’être recontacté(e) par l’équipe EPHPHATHA.</p>
+          <div class="hp" hidden aria-hidden="true"><label>Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         </div>
 
         ${successBlock('trial')}
@@ -163,7 +165,7 @@ export function successBlock(prefix) {
   return `<div class="form__success" data-success hidden>
           <span class="success__icon">${icon('check')}</span>
           <h2 class="sheet__title success__title" data-success-title>Demande enregistrée</h2>
-          <p class="success__text">Merci <strong data-first-name data-eph-skip></strong>. Ceci est une simulation : <strong>aucune donnée n’a été envoyée</strong>. Sur le site officiel, l’équipe vous recontacterait ensuite.</p>
+          <p class="success__text">Merci <strong data-first-name data-eph-skip></strong><span data-sim-text>. Ceci est une simulation : <strong>aucune donnée n’a été envoyée</strong>. Sur le site officiel, l’équipe vous recontacterait ensuite.</span><span data-real-text hidden>. Votre demande a bien été enregistrée : l’équipe EPHPHATHA vous recontactera rapidement.</span></p>
           <dl class="summary" data-summary></dl>
           <div class="form__actions form__actions--col">
             <a class="btn btn--primary" data-wa href="${waLink(WA_DEFAULT)}" target="_blank" rel="noopener">${icon('whatsapp')}<span>Poursuivre sur WhatsApp</span></a>

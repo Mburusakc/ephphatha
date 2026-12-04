@@ -7,6 +7,7 @@ import { analyticsScript } from '../shared/analytics.mjs';
 const TITLE = '[PROTOTYPE] EPHPHATHA · Nuit & or · Mentorat linguistique à Kinshasa';
 const DESC = 'Prototype de refonte du site EPHPHATHA (proposition « Nuit & or ») : mentorat et coaching linguistique à Kinshasa en français, anglais et portugais. Essai gratuit.';
 const URL = `${SITE.url}/prot1/`;
+const API_URL = process.env.EPH_API_URL || '';   // ex. '/api' (même origine) ou 'http://localhost:4000/api'
 
 const NAV = [
   ['services', 'Services'], ['methode', 'Méthode'], ['langues', 'Langues'], ['approche', 'Approche'], ['faq', 'Questions'],
@@ -231,7 +232,7 @@ ${serviceSheet()}
 ${trialSheet()}
 ${serviceTemplates()}
 
-<script>window.EPH_CONFIG=${JSON.stringify({ whatsapp: SITE.whatsapp })};</script>
+<script>window.EPH_CONFIG=${JSON.stringify({ whatsapp: SITE.whatsapp, apiUrl: API_URL })};</script>
 ${analyticsScript()}
 <script>${js}</script>
 </body>

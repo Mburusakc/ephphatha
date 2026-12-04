@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EPHPHATHA · Admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- ============================ connexion ============================ -->
+<main class="login" id="view-login">
+  <form class="card" id="login-form" autocomplete="off">
+    <h1 class="brand"><img src="/prot2/assets/img/logo-header.png" alt="EPHPHATHA" width="480" height="178"><span class="brand__tag">Admin</span></h1>
+    <p class="sub">Espace administrateur</p>
+    <label class="field">
+      <span>Identifiant</span>
+      <input type="text" id="login-username" autocomplete="username" required autofocus>
+    </label>
+    <label class="field">
+      <span>Mot de passe</span>
+      <input type="password" id="login-password" autocomplete="current-password" required>
+    </label>
+    <p class="err" id="login-err" hidden>Identifiant ou mot de passe incorrect.</p>
+    <button class="btn" type="submit" id="login-btn">Se connecter</button>
+  </form>
+</main>
+
+<!-- ============================ dashboard ============================ -->
+<main class="dash" id="view-dash" hidden>
+  <header class="top">
+    <div>
+      <h1 class="brand"><img src="/prot2/assets/img/logo-header.png" alt="EPHPHATHA" width="480" height="178"><span class="brand__tag">Admin</span></h1>
+      <p class="sub" id="dash-count"></p>
+    </div>
+    <div class="top__actions">
+      <button class="btn btn--ghost" id="btn-refresh" type="button">Actualiser</button>
+      <button class="btn btn--ghost" id="btn-logout" type="button">Déconnexion</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab is-on" type="button" data-tab="requests" role="tab" aria-selected="true">Demandes</button>
+    <button class="tab" type="button" data-tab="users" role="tab" aria-selected="false">Administrateurs</button>
+  </nav>
+
+  <!-- ---------------- onglet : demandes ---------------- -->
+  <section id="panel-requests">
+    <div class="filters">
+      <label>Type
+        <select id="f-type">
+          <option value="">Tous</option>
+          <option value="trial">Essai gratuit</option>
+          <option value="notify">Notification</option>
+          <option value="quote">Proposition</option>
+          <option value="callback">Rappel</option>
+        </select>
+      </label>
+      <label>Statut
+        <select id="f-status">
+          <option value="">Tous</option>
+          <option value="new">Nouvelles</option>
+          <option value="contacted">Contactées</option>
+          <option value="closed">Clôturées</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th><th>Type</th><th>Nom</th><th>Contact</th><th>Sujet / langues</th><th>Statut</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="rows"><tr><td colspan="7" class="empty">Chargement…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ---------------- onglet : administrateurs ---------------- -->
+  <section id="panel-users" hidden>
+    <div class="users-grid">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Identifiant</th><th>Créé le</th><th>Vous</th><th></th></tr></thead>
+          <tbody id="user-rows"><tr><td colspan="4" class="empty">Chargement…</td></tr></tbody>
+        </table>
+      </div>
+
+      <form class="card card--form" id="user-form">
+        <h2 class="card__title">Nouvel administrateur</h2>
+        <label class="field">
+          <span>Identifiant</span>
+          <input type="text" id="user-username" required minlength="3" maxlength="60" autocomplete="off" placeholder="ex. jacques">
+        </label>
+        <label class="field">
+          <span>Mot de passe</span>
+          <input type="password" id="user-password" required minlength="8" autocomplete="new-password" placeholder="8 caractères minimum">
+        </label>
+        <p class="err" id="user-err" hidden></p>
+        <button class="btn" type="submit" id="user-btn">Créer le compte</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

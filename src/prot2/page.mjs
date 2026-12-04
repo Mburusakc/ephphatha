@@ -6,6 +6,7 @@ import { analyticsScript } from '../shared/analytics.mjs';
 const TITLE = 'EPHPHATHA · Mentorat linguistique à Kinshasa';
 const DESC = 'Mentorat linguistique et formations à Kinshasa : un accompagnement personnalisé pour les adultes comme pour les enfants. Première prise de contact gratuite.';
 const URL = `${SITE.url}/`;
+const API_URL = process.env.EPH_API_URL || '';   // ex. '/api' (même origine) ou 'http://localhost:4000/api'
 
 const NAV = [
   ['services', 'Services'], ['mission', 'Qui sommes-nous'], ['faq', 'Questions'], ['langues', 'Langues'],
@@ -221,7 +222,7 @@ ${serviceSheet()}
 ${trialSheet()}
 ${serviceTemplates()}
 
-<script>window.EPH_CONFIG=${JSON.stringify({ whatsapp: SITE.whatsapp })};</script>
+<script>window.EPH_CONFIG=${JSON.stringify({ whatsapp: SITE.whatsapp, apiUrl: API_URL })};</script>
 ${analyticsScript()}
 <script>${i18n.dictionary}</script>
 <script>${i18n.engine}</script>

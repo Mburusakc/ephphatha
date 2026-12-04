@@ -1,5 +1,5 @@
 /* EPHPHATHA prototypes: shared behaviour. Plain ES5, no dependency, driven by data-attributes so that each
-   visual skin only provides markup + CSS. Nothing is ever sent anywhere: forms are simulated. */
+   visual skin only provides markup + CSS. Forms post to CFG.apiUrl when configured, else stay simulated. */
 (function () {
   'use strict';
 
@@ -209,6 +209,11 @@
     if (first) first.textContent = nameInput ? nameInput.value.trim().split(/\s+/)[0] : '';
     var wa = $('[data-wa]', box);
     if (wa) wa.href = 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(whatsappText(form, mode));
+    // la phrase de confirmation dépend du mode : enregistrement réel (API) ou maquette simulée
+    var real = !!CFG.apiUrl;
+    var sim = $('[data-sim-text]', box), done = $('[data-real-text]', box);
+    if (sim) sim.hidden = real;
+    if (done) done.hidden = !real;
     $$('[data-success-hide]', form).forEach(function (el) { el.hidden = true; });
     box.hidden = false;
     var h = $('[data-success-title]', box);
@@ -216,6 +221,36 @@
   }
 
   function formMode(form) { return form.getAttribute('data-mode') || 'trial'; }
+
+  /* Payload envoyé à l'API (POST /api/requests). `website` est le honeypot anti-spam. */
+  function requestPayload(form, mode) {
+    var kind = form.getAttribute('data-form');
+    var val = function (n) { var i = $('[name="' + n + '"]', form); return i ? i.value.trim() : ''; };
+    var subj = kind === 'callback' ? state.cbSubject : state.subject;
+    return {
+      type: kind === 'callback' ? 'callback' : mode,
+      subject: subj || '',
+      name: val('name'),
+      phone: val('phone') || val('contact'),
+      email: val('email'),
+      languages: checkedValues(form, 'langs'),
+      goal: checkedValues(form, 'goal')[0] || '',
+      level: checkedValues(form, 'level')[0] || '',
+      slots: checkedValues(form, 'slots'),
+      website: val('website'),
+    };
+  }
+
+  function submitRequest(payload) {
+    return fetch(CFG.apiUrl.replace(/\/+$/, '') + '/requests', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+    }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    });
+  }
 
   function setMode(form, mode) {
     form.setAttribute('data-mode', mode);
@@ -311,13 +346,24 @@
       if (kind === 'trial' && !validate(form, $('[data-step="1"]', form))) { showStep(form, 1); return; }
       if (!validate(form, kind === 'trial' ? $('[data-step="2"]', form) : form)) return;
       var btn = $('[data-submit]', form), label = btn.querySelector('[data-label]'), old = label ? label.textContent : '';
+      var errOut = $('[data-submit-err]', form);
+      if (errOut) { errOut.hidden = true; errOut.textContent = ''; }
       btn.disabled = true; btn.classList.add('is-busy');
-      if (label) label.textContent = 'Envoi simulé…';
-      window.setTimeout(function () {
+      if (label) label.textContent = 'Envoi…';
+
+      function done(ok) {
         if (label) label.textContent = old;
         btn.classList.remove('is-busy'); btn.disabled = false;
-        renderSuccess(form, mode);
-      }, reduceMotion ? 50 : 850);
+        if (ok) { renderSuccess(form, mode); return; }
+        track('form_error', { form: kind, mode: mode });
+        if (errOut) { errOut.textContent = 'L’envoi a échoué. Réessayez ou écrivez-nous sur WhatsApp.'; errOut.hidden = false; }
+      }
+
+      if (!CFG.apiUrl) {                       // API non configurée : maquette simulée
+        window.setTimeout(function () { done(true); }, reduceMotion ? 50 : 850);
+        return;
+      }
+      submitRequest(requestPayload(form, mode)).then(function () { done(true); }, function () { done(false); });
     });
   }
 

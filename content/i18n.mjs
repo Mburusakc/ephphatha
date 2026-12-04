@@ -335,6 +335,8 @@ const UI = [
   ['. Ceci est une simulation :', '. This is a simulation:', '. Isto é uma simulação:'],
   ['aucune donnée n’a été envoyée', 'no data has been sent', 'nenhum dado foi enviado'],
   ['. Sur le site officiel, l’équipe vous recontacterait ensuite.', '. On the official site, the team would then contact you.', '. No site oficial, a equipa contactá-lo-ia depois.'],
+  ['. Votre demande a bien été enregistrée :', '. Your request has been recorded:', '. O seu pedido foi registado:'],
+  ['l’équipe EPHPHATHA vous recontactera rapidement.', 'the EPHPHATHA team will contact you shortly.', 'a equipa EPHPHATHA entrará em contacto consigo em breve.'],
   ['Poursuivre sur WhatsApp', 'Continue on WhatsApp', 'Continuar no WhatsApp'],
   ['Nouvelle demande', 'New request', 'Novo pedido'],
   ['Sujet', 'Subject', 'Assunto'],
