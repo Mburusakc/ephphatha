@@ -106,6 +106,50 @@ Deux options :
 
 ---
 
+## Déploiement multi-sous-domaines (recommandé)
+
+| Sous-domaine | Contenu | Comment |
+|---|---|---|
+| `domaine.com` | site prot2 (statique) | docroot `public_html` → upload du **contenu** de `dist/prot2/` |
+| `api.domaine.com` | app Node (API) | Setup Node.js App → upload `ephphatha-api.zip` + `npm install` |
+| `admin.domaine.com` | dashboard | docroot statique → upload du contenu de `server/admin/` |
+
+### Variables d'env de l'app Node (api.domaine.com)
+
+```
+NODE_ENV=production
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=...
+DB_PASSWORD=...
+DB_NAME=...
+API_KEY=...
+STATIC_DIR=          (vide : le front est ailleurs)
+CORS_ORIGIN=https://domaine.com,https://admin.domaine.com
+```
+
+### Front (domaine.com)
+
+Rebuild en pointant vers l'API :
+
+```bash
+EPH_API_URL=https://api.domaine.com/api npm run build
+```
+
+puis upload le contenu de `dist/prot2/` dans `public_html`.
+
+### Admin (admin.domaine.com)
+
+Upload `server/admin/` (index.html, app.js, admin.css) dans le docroot du
+sous-domaine, puis **édite une ligne** dans `index.html` :
+
+```html
+<script>window.EPH_API_BASE = 'https://api.domaine.com/api';</script>
+```
+
+Le cookie de session passe en cross-sous-domaine (`credentials: 'include'` +
+`CORS credentials`), SameSite=Strict reste valide car même site (`domaine.com`).
+
 ## Référence rapide — URLs en production
 
 | Quoi | URL |

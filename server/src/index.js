@@ -24,7 +24,7 @@ app.use(helmet({
     },
   },
 }));
-app.use(cors({ origin: config.corsOrigin }));   // same-origin par défaut
+app.use(cors({ origin: config.corsOrigin, credentials: true }));   // same-origin par défaut ; credentials pour les sous-domaines
 app.use(express.json({ limit: '10kb' }));
 
 // Rate limiting global + limite stricte sur les soumissions publiques

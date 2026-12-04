@@ -6,15 +6,18 @@
   var STATUSES = { new: 'Nouvelles', contacted: 'Contactées', closed: 'Clôturées' };
   var BAD_CREDS = 'Identifiant ou mot de passe incorrect.';
   var me = null;   // username connecté (via /api/admin/me)
+  // Base de l'API : '/api' en same-origin, ou 'https://api.domaine.com/api' si le dashboard
+  // est servi depuis un autre sous-domaine (voir window.EPH_API_BASE dans index.html).
+  var API_BASE = String(window.EPH_API_BASE || '/api').replace(/\/+$/, '');
 
   function api(path, opts) {
     opts = opts || {};
     var noRedir = !!opts.noAuthRedirect;      // le login ne doit pas rediriger sur lui-même en cas de 401
     delete opts.noAuthRedirect;
-    opts.credentials = 'same-origin';
+    opts.credentials = 'include';             // 'include' : le cookie doit passer même en cross-sous-domaine
     opts.headers = Object.assign({ 'Accept': 'application/json' }, opts.headers || {});
     if (opts.body && typeof opts.body === 'string') opts.headers['Content-Type'] = 'application/json';
-    return fetch('/api' + path, opts).then(function (r) {
+    return fetch(API_BASE + path, opts).then(function (r) {
       // réponse vide (204) ou non-JSON (erreur PHP en HTML) → ne pas planter sur r.json()
       return r.json().catch(function () { return {}; }).then(function (j) {
         if (!r.ok) {

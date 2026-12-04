@@ -26,7 +26,11 @@ export const config = {
   },
 
   apiKey: required('API_KEY'),
-  corsOrigin: process.env.CORS_ORIGIN || false,   // false = same-origin uniquement
+  //_origines CORS séparées par des virgules : ex. "https://domaine.com,https://admin.domaine.com"
+  corsOrigin: (() => {
+    const list = String(process.env.CORS_ORIGIN || '').split(',').map(s => s.trim()).filter(Boolean);
+    return list.length ? (list.length === 1 ? list[0] : list) : false;   // false = same-origin uniquement
+  })(),
   staticDir: process.env.STATIC_DIR || '',
 
   rateLimit: {
